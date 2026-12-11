@@ -1,8 +1,95 @@
 <!DOCTYPE html>
-<title>TOra</title>
+<html lang="en">
+<head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<style>body{font-family:system-ui,sans-serif;max-width:40em;margin:4em auto;padding:0 1em;line-height:1.5}</style>
+<title>TOra: a native IDE for Oracle, MySQL, MariaDB and PostgreSQL</title>
+<meta name="description" content="TOra is a fast, native, open source IDE for Oracle developers and DBAs, with support for MySQL, MariaDB and PostgreSQL, on Linux, Windows and macOS.">
+<style>
+body { font-family: system-ui, sans-serif; max-width: 44em; margin: 3em auto; padding: 0 1em; line-height: 1.55; color: #1f2328; }
+h1 { margin-bottom: 0.2em; }
+h2 { margin-top: 2em; border-bottom: 1px solid #d0d7de; padding-bottom: 0.2em; }
+a { color: #0550ae; }
+.lead { font-size: 1.1em; }
+ul { padding-left: 1.3em; }
+li { margin: 0.35em 0; }
+table { border-collapse: collapse; width: 100%; }
+td { padding: 0.35em 0.5em; border-bottom: 1px solid #eaeef2; vertical-align: top; }
+.note { color: #59636e; font-size: 0.95em; }
+</style>
+</head>
+<body>
+
 <h1>TOra</h1>
-<p>A fast, native IDE for Oracle developers and DBAs, with support for MySQL, MariaDB and PostgreSQL. Free and open source, for Linux, Windows and macOS.</p>
-<p><a href="https://github.com/tora-tool/tora/releases">Download</a> &middot; <a href="https://github.com/tora-tool/tora">Source code on GitHub</a></p>
+<p class="lead">A fast, native IDE for Oracle developers and DBAs, with support for MySQL, MariaDB and PostgreSQL. Free and open source, for Linux, Windows and macOS.</p>
+<p><a href="#download">Download</a> &middot; <a href="https://github.com/tora-tool/tora">Source code on GitHub</a> &middot; <a href="https://github.com/tora-tool/tora/issues/new/choose">Report a bug</a></p>
+
+<h2>What TOra 4 brings</h2>
+<ul>
+  <li><strong>Rebuilt on Qt 6</strong>, with sharp icons at any size and light and dark editor schemes.</li>
+  <li><strong>A new SQL and PL/SQL parser and formatter</strong>, laying out queries, DML, PL/SQL and DDL in a Toad-like or a modern style.</li>
+  <li><strong>Code completion from a local index</strong> of your schemas' structure: columns, aliases, package members, parameters and join conditions, without querying the database while you type.</li>
+  <li><strong>PL/SQL debugger.</strong> Breakpoints, stepping, the call stack, variables, watches and halting on exceptions, through JDWP, with DBMS_DEBUG when the database cannot connect back. Tested against Oracle 19c and 26ai on Linux, Windows and macOS. Off by default until it has had wider use; switch it on in Preferences.</li>
+  <li><strong>Import from CSV and Excel.</strong> Import Table Data loads a CSV file or an Excel workbook into a table and checks every row before loading. Result grids export to real Excel workbooks on all three platforms.</li>
+  <li><strong>An optional AI assistant.</strong> The agent you already use, under your own login, works inside TOra: it looks up the schema, runs queries, writes and compiles code, reads the errors and fixes them. It never commits; that stays yours. TOra works fully without it.</li>
+  <li><strong>Assisted import, first stage.</strong> With the assistant, an untidy spreadsheet is worked into shape before loading: TOra profiles the file, the agent proposes each correction with its evidence, and nothing is applied until you approve it in TOra. Your file is never changed, and the rows load without a commit until you choose. Later stages are planned.</li>
+  <li><strong>Oracle 19c and 26ai</strong> tested, and long-standing issues from the 3.x tracker fixed.</li>
+  <li><strong>MySQL, MariaDB and PostgreSQL</strong>: SQL editor, explain plans, completion, formatter, schema browser, editing rows, sessions, server settings and security.</li>
+  <li><strong>Saved passwords in the system's keychain</strong>, never in TOra's settings.</li>
+</ul>
+
+<h2 id="download">Download</h2>
+<p id="release-name">The newest release is on <a href="https://github.com/tora-tool/tora/releases">GitHub's releases page</a>.</p>
+<table id="release-files" hidden></table>
+<p class="note">TOra 4 is in pre-release: use it against test and development databases. Oracle connections need Oracle Instant Client 19c or later, which you download from Oracle. <a href="https://github.com/tora-tool/tora#getting-it">How to install</a> &middot; <a href="https://github.com/tora-tool/tora/releases">All releases</a></p>
+
+<h2>Get involved</h2>
+<p>Bug reports and contributions are welcome: see <a href="https://github.com/tora-tool/tora/blob/tora4/CONTRIBUTING.md">CONTRIBUTING.md</a>. Security problems are reported privately, as described in <a href="https://github.com/tora-tool/tora/blob/tora4/SECURITY.md">SECURITY.md</a>.</p>
+<p class="note">TOra is free software under the GNU General Public License. Maintained by Mark Williams and Ivan Březina.</p>
+
+<script>
+// The newest release, pre-releases included, read from GitHub when the page
+// opens: the page never names a version itself. Without the script, or if
+// GitHub does not answer, the link above to the releases page stays.
+(function () {
+  var kinds = [
+    [/windows-x64-user\.msi$/, "Windows installer, for your account only (no administrator rights needed)"],
+    [/windows-x64\.msi$/, "Windows installer, for all users"],
+    [/windows-x64\.zip$/, "Windows, zip file (nothing to install)"],
+    [/macos-arm64\.zip$/, "macOS (Apple silicon)"],
+    [/_amd64\.deb$/, "Ubuntu 24.04 (.deb)"],
+    [/\.fc\d+\.x86_64\.rpm$/, "Fedora (.rpm)"],
+    [/^SHA256SUMS$/, "Checksums of the files"]
+  ];
+  fetch("https://api.github.com/repos/tora-tool/tora/releases?per_page=10")
+    .then(function (r) { return r.ok ? r.json() : Promise.reject(); })
+    .then(function (releases) {
+      var newest = releases.filter(function (r) { return !r.draft; })[0];
+      if (!newest) return;
+      var name = document.getElementById("release-name");
+      name.textContent = "";
+      var link = document.createElement("a");
+      link.href = newest.html_url;
+      link.textContent = newest.name || newest.tag_name;
+      name.append("Newest release: ", link,
+                  newest.prerelease ? " (pre-release)" : "",
+                  ", published " + new Date(newest.published_at).toLocaleDateString() + ".");
+      var table = document.getElementById("release-files");
+      kinds.forEach(function (kind) {
+        newest.assets.forEach(function (asset) {
+          if (!kind[0].test(asset.name)) return;
+          var row = table.insertRow();
+          row.insertCell().textContent = kind[1];
+          var file = document.createElement("a");
+          file.href = asset.browser_download_url;
+          file.textContent = asset.name;
+          row.insertCell().append(file);
+        });
+      });
+      table.hidden = table.rows.length === 0;
+    })
+    .catch(function () { /* the link to the releases page stays */ });
+})();
+</script>
+</body>
+</html>
