@@ -322,6 +322,9 @@ em {
 .frame:hover .expand {
   color: var(--mint);
 }
+.gallery figcaption {
+  container-type: inline-size;
+}
 .switcher {
   gap: 4px;
   padding: 4px;
@@ -338,6 +341,18 @@ em {
   font-weight: 600;
   color: #b2c4d3;
   border-radius: 8px;
+}
+/* Use one row per workspace when the gallery is narrow. */
+@container (max-width: 550px) {
+  .switcher {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    width: min(100%, 340px);
+  }
+  .switcher a {
+    justify-content: center;
+    min-height: 44px;
+  }
 }
 .switcher a[aria-current],
 .switcher a:hover {
