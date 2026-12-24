@@ -1,117 +1,332 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>TOra: a native IDE for Oracle, MySQL, MariaDB and PostgreSQL</title>
-<meta name="description" content="TOra is a fast, native, open source IDE for Oracle developers and DBAs, with support for MySQL, MariaDB and PostgreSQL, on Linux, Windows and macOS.">
-<style>
-body { font-family: system-ui, sans-serif; max-width: 44em; margin: 3em auto; padding: 0 1em; line-height: 1.55; color: #1f2328; }
-h1 { margin-bottom: 0.2em; }
-h2 { margin-top: 2em; border-bottom: 1px solid #d0d7de; padding-bottom: 0.2em; }
-a { color: #0550ae; }
-.lead { font-size: 1.1em; }
-ul { padding-left: 1.3em; }
-li { margin: 0.35em 0; }
-table { border-collapse: collapse; width: 100%; }
-td { padding: 0.35em 0.5em; border-bottom: 1px solid #eaeef2; vertical-align: top; }
-.note { color: #59636e; font-size: 0.95em; }
-img { max-width: 100%; height: auto; border: 1px solid #d0d7de; border-radius: 6px; }
-figure { margin: 1.5em 0; }
-figcaption { color: #59636e; font-size: 0.95em; margin-top: 0.3em; }
-</style>
-</head>
-<body>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>TOra — Open source SQL IDE for Oracle, MySQL, MariaDB and PostgreSQL</title>
+    <meta
+      name="description"
+      content="Write SQL, browse schemas and debug PL/SQL with TOra, a free, open source IDE for developers and DBAs on Linux, Windows and macOS."
+    />
+    <meta name="theme-color" content="#061729" />
+    <meta property="og:title" content="TOra — Your databases, in focus." />
+    <meta
+      property="og:description"
+      content="A native, open source SQL IDE for Oracle, MySQL, MariaDB and PostgreSQL."
+    />
+    <meta property="og:image" content="https://tora-project.org/images/flow-dark.png" />
+    <link rel="icon" href="images/tora.svg" type="image/svg+xml" />
+    <link rel="preload" href="images/alpine.webp" as="image" />
+    <link rel="preload" href="fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="fonts/instrument-serif-italic.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="home.css" />
+    <script src="home.js" defer></script>
+  </head>
+  <body id="top">
+    <a class="skip" href="#main">Skip to content</a>
+    <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" class="symbols">
+      <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7" /></symbol>
+      <symbol id="out" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13" /></symbol>
+      <symbol id="down" viewBox="0 0 24 24">
+        <path d="M12 3v12m-5-5 5 5 5-5M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4" />
+      </symbol>
+      <symbol id="github" viewBox="0 0 24 24">
+        <path
+          fill="currentColor"
+          stroke="none"
+          d="M12 .7a11.6 11.6 0 0 0-3.67 22.6c.58.1.79-.25.79-.56v-2.16c-3.23.7-3.91-1.37-3.91-1.37-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.71.08-.71 1.16.08 1.78 1.2 1.78 1.2 1.04 1.78 2.72 1.27 3.39.97.1-.75.4-1.26.73-1.55-2.58-.29-5.29-1.29-5.29-5.73 0-1.27.45-2.3 1.2-3.11-.12-.3-.52-1.48.11-3.08 0 0 .97-.31 3.19 1.19A11.3 11.3 0 0 1 12 6.3c.99 0 1.98.13 2.9.39 2.22-1.5 3.19-1.19 3.19-1.19.63 1.6.23 2.78.11 3.08.74.81 1.19 1.84 1.19 3.11 0 4.46-2.72 5.43-5.31 5.72.42.36.79 1.07.79 2.15v3.18c0 .31.21.67.8.56A11.6 11.6 0 0 0 12 .7Z"
+        />
+      </symbol>
+      <symbol id="moon" viewBox="0 0 24 24"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10Z" /></symbol>
+      <symbol id="sun" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="4" />
+        <path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5" />
+      </symbol>
+      <symbol id="window" viewBox="0 0 24 24">
+        <rect x="3" y="4" width="18" height="16" rx="2" />
+        <path d="M3 9h18M9 9v11" />
+      </symbol>
+      <symbol id="expand" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5" /></symbol>
+      <symbol id="close" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5" /></symbol>
+      <symbol id="db" viewBox="0 0 24 24">
+        <ellipse cx="12" cy="5" rx="8" ry="3" />
+        <path d="M4 5v14c0 4 16 4 16 0V5M4 12c0 4 16 4 16 0" />
+      </symbol>
+      <symbol id="ai" viewBox="0 0 24 24">
+        <path d="m10 4 2.5 7.5L20 14l-7.5 2.5L10 23l-2.5-6.5L1 14l6.5-2.5ZM19 1v6m-3-3h6" />
+      </symbol>
+      <symbol id="lock" viewBox="0 0 24 24">
+        <rect x="4" y="10" width="16" height="12" rx="3" />
+        <path d="M7 10V7a5 5 0 0 1 10 0v3m-5 5v2" />
+      </symbol>
+      <symbol id="linux" viewBox="0 0 24 24">
+        <rect x="2" y="3" width="20" height="18" rx="3" />
+        <path d="m6 8 4 4-4 4m7 0h5" />
+      </symbol>
+      <symbol id="windows" viewBox="0 0 24 24">
+        <path fill="currentColor" stroke="none" d="M2 2h9v9H2zm11 0h9v9h-9zM2 13h9v9H2zm11 0h9v9h-9z" />
+      </symbol>
+      <symbol id="mac" viewBox="0 0 24 24">
+        <path
+          fill="currentColor"
+          stroke="none"
+          d="M17.3 1c0 1.4-.5 2.7-1.5 3.7-.9 1-2.2 1.6-3.5 1.5-.1-1.4.6-2.8 1.5-3.7C14.7 1.6 16.1 1 17.3 1Zm3.8 15.9c-.4 1.3-1.2 2.9-2.2 4.2-1 1.4-2 2.1-3.5 1.6-1.8-.7-3.1-1.1-5.2-.1-1.7.8-2.7.3-4-1.3C2.8 17.2 1 10.1 5.8 7.2c2.7-1.6 5 .3 6.5.3 1.4 0 4.7-2.6 7.6.1l.9 1c-3.9 2.2-3.4 6.7.3 8.3Z"
+        />
+      </symbol>
+    </svg>
 
-<h1>TOra</h1>
-<p class="lead">A fast, native IDE for Oracle developers and DBAs, with support for MySQL, MariaDB and PostgreSQL. Free and open source, for Linux, Windows and macOS.</p>
-<p><a href="#download">Download</a> &middot; <a href="https://github.com/tora-tool/tora">Source code on GitHub</a> &middot; <a href="https://github.com/tora-tool/tora/issues/new/choose">Report a bug</a></p>
+    <header class="wrap">
+      <a href="#top" class="brand"><img src="images/tora.svg" width="42" height="42" alt="" />TOra</a>
+      <nav aria-label="Main">
+        <a href="#workspace">Workspace</a>
+        <a href="#features">Features</a>
+        <a href="#download">Downloads</a>
+        <a href="#community">Community</a>
+      </nav>
+      <a class="github" href="https://github.com/tora-tool/tora"
+        ><svg aria-hidden="true"><use href="#github" /></svg> GitHub
+        <svg class="small" aria-hidden="true"><use href="#out" /></svg
+      ></a>
+    </header>
 
-<figure>
-<img src="images/flow-dark.png" width="1600" height="900" alt="TOra's Flow workspace in Dark: a query, its rows and the join graph of the query">
-<figcaption>The new Flow workspace, in Dark.</figcaption>
-</figure>
+    <main id="main">
+      <section class="hero" aria-labelledby="headline">
+        <div class="scenery"></div>
+        <a href="#download" class="release"
+          ><span class="dot"></span><span id="current">TOra 4</span><span class="separator"></span>
+          <span id="status">Pre-release</span><svg aria-hidden="true"><use href="#arrow" /></svg
+        ></a>
+        <h1 id="headline">Your databases, <em>in focus.</em></h1>
+        <p>
+          TOra is a free, open source SQL IDE for Oracle, MySQL, MariaDB and PostgreSQL.
+          <span>Native on Linux, Windows and macOS.</span>
+        </p>
+        <div class="actions">
+          <a class="button primary" href="#download"
+            ><svg aria-hidden="true"><use href="#down" /></svg>Download TOra</a
+          >
+          <a class="button glass" href="#features"
+            >Explore features <svg aria-hidden="true"><use href="#arrow" /></svg
+          ></a>
+        </div>
+      </section>
 
-<h2>What TOra 4 brings</h2>
-<ul>
-  <li><strong>The Flow workspace.</strong> Your connections with their objects as one tree at the left, the tools as tabs, the assistant at the right, in Light or Dark. A right-click on an object describes it, gives its DDL, counts its rows, opens, compiles, tests or debugs code, and changes tables. The classic look stays one choice away in Preferences.</li>
-  <li><strong>Rebuilt on Qt 6</strong>, with sharp icons at any size and light and dark editor schemes.</li>
-  <li><strong>A new SQL and PL/SQL parser and formatter</strong>, laying out queries, DML, PL/SQL and DDL in a Toad-like or a modern style.</li>
-  <li><strong>Code completion from a local index</strong> of your schemas' structure: columns, aliases, package members, parameters and join conditions, without querying the database while you type.</li>
-  <li><strong>PL/SQL debugger.</strong> Breakpoints, stepping, the call stack, variables, watches and halting on exceptions, through DBMS_DEBUG, or through JDWP when you choose it. A Test tab runs one procedure or function with its parameters in a grid, with or without the debugger. Tested against Oracle 19c and 26ai on Linux, Windows and macOS.</li>
-  <li><strong>Import from CSV and Excel.</strong> Import Table Data loads a CSV file or an Excel workbook into a table and checks every row before loading. Result grids export to real Excel workbooks on all three platforms.</li>
-  <li><strong>An optional AI assistant.</strong> The agent you already use, under your own login, works inside TOra: it looks up the schema, runs queries, writes and compiles code, reads the errors and fixes them. It never commits; that stays yours. TOra works fully without it.</li>
-  <li><strong>Assisted import, first stage.</strong> With the assistant, an untidy spreadsheet is worked into shape before loading: TOra profiles the file, the agent proposes each correction with its evidence, and nothing is applied until you approve it in TOra. Your file is never changed, and the rows load without a commit until you choose. Later stages are planned.</li>
-  <li><strong>Oracle 19c and 26ai</strong> tested, and long-standing issues from the 3.x tracker fixed.</li>
-  <li><strong>MySQL, MariaDB and PostgreSQL</strong>: SQL editor, explain plans, completion, formatter, schema browser, editing rows, sessions, server settings and security.</li>
-  <li><strong>Saved passwords in the system's keychain</strong>, never in TOra's settings.</li>
-</ul>
+      <figure id="workspace" class="gallery">
+        <a class="frame" href="images/flow-dark.png" aria-label="Enlarge workspace screenshot">
+          <img
+            width="1600"
+            height="900"
+            src="images/flow-dark.png"
+            alt="Flow Dark with the SQL editor, a join diagram and query results by department"
+            fetchpriority="high"
+          />
+          <span class="expand"
+            ><svg aria-hidden="true"><use href="#expand" /></svg
+          ></span>
+        </a>
+        <figcaption>
+          <div class="switcher" aria-label="Workspace screenshots" role="group">
+            <a
+              href="images/flow-dark.png"
+              aria-current="true"
+              data-alt="Flow Dark with the SQL editor, a join diagram and query results by department"
+              data-caption="See your query, its joins and the results together."
+              ><svg aria-hidden="true"><use href="#moon" /></svg>Flow Dark</a
+            >
+            <a
+              href="images/flow-light-browser.png"
+              data-alt="Flow Light with the Schema Browser open to the employees table"
+              data-caption="Browse tables and edit rows in the light workspace."
+              ><svg aria-hidden="true"><use href="#sun" /></svg>Flow Light</a
+            >
+            <a
+              href="images/classic.png"
+              data-alt="Classic TOra with its traditional toolbars and SQL worksheet"
+              data-caption="Prefer the original layout? Choose Classic in Preferences under Global Settings → Theme."
+              ><svg aria-hidden="true"><use href="#window" /></svg>Classic</a
+            >
+          </div>
+          <p aria-live="polite">See your query, its joins and the results together.</p>
+        </figcaption>
+      </figure>
 
-<figure>
-<img src="images/flow-light-browser.png" width="1600" height="900" alt="The Flow workspace in Light, with the Schema Browser showing a table's rows">
-<figcaption>The Flow workspace in Light, with the Schema Browser.</figcaption>
-</figure>
-<figure>
-<img src="images/classic.png" width="1600" height="900" alt="TOra's classic look with a query and its results">
-<figcaption>The classic look, for those who prefer it (Preferences, Global Settings, Theme).</figcaption>
-</figure>
+      <section class="wrap features" id="features">
+        <div class="eyebrow">Inside TOra 4</div>
+        <h2>From first query to <em>final commit.</em></h2>
+        <p class="intro">
+          The new Flow workspace puts your connections and objects on the left, your tools in tabs and an
+          optional assistant on the right.
+        </p>
+        <div class="grid">
+          <article>
+            <div class="sketch editor" aria-hidden="true">
+              <div class="code">
+                <div><i>1</i> <b>SELECT</b> e.<span class="caret"></span></div>
+                <div><i>2</i> <b>FROM</b> employees e</div>
+                <div class="suggest">
+                  <span>employee_id</span><span>last_name</span><span>department_id</span>
+                </div>
+              </div>
+            </div>
+            <h3>Write SQL with context</h3>
+            <p>
+              Complete column names, parameters and joins from a local schema index, without querying the
+              server as you type. Format SQL and PL/SQL in a classic or modern style.
+            </p>
+          </article>
+          <article>
+            <div class="sketch debug" aria-hidden="true">
+              <div class="code">
+                <div><i>12</i> <b>BEGIN</b></div>
+                <div class="breakpoint"><i>13</i> &nbsp; bonus := pay * rate;</div>
+                <div><i>14</i> <b>END</b>;</div>
+                <div class="watch">rate &nbsp; <strong>0.15</strong></div>
+              </div>
+            </div>
+            <h3>Step through PL/SQL</h3>
+            <p>
+              Test a routine with your own inputs. Set breakpoints, inspect the call stack and watch values
+              change. Choose DBMS_DEBUG or JDWP, both tested on Oracle 19c and 26ai.
+            </p>
+          </article>
+          <article>
+            <div class="sketch import" aria-hidden="true">
+              <div class="sheet">
+                <div>ID</div>
+                <div>NAME</div>
+                <div>TEAM</div>
+                <div>101</div>
+                <div>Ana</div>
+                <div>Sales</div>
+                <div>102</div>
+                <div>Hugo</div>
+                <div>Finance</div>
+                <div>103</div>
+                <div>Omar</div>
+                <div>Sales</div>
+              </div>
+              <span class="check">✓ &nbsp; Rows checked</span>
+            </div>
+            <h3>Validate imports</h3>
+            <p>
+              Load CSV, Excel or clipboard data. Match columns by name, check every row against the table and
+              save rejected rows for review. Export results to Excel on all three platforms.
+            </p>
+          </article>
+          <article>
+            <svg aria-hidden="true"><use href="#db" /></svg>
+            <h3>Explore your schemas</h3>
+            <p>
+              Inspect table definitions, edit rows and read execution plans. Check active sessions and server
+              settings across Oracle, MySQL, MariaDB and PostgreSQL.
+            </p>
+          </article>
+          <article>
+            <svg aria-hidden="true"><use href="#ai" /></svg>
+            <h3>Bring your own AI agent</h3>
+            <p>
+              Use your existing login to look up objects, run queries or fix compile errors. Approve
+              spreadsheet corrections before import without changing the original file. The assistant is
+              optional and commits stay in your hands.
+            </p>
+          </article>
+          <article>
+            <svg aria-hidden="true"><use href="#lock" /></svg>
+            <h3>Work on your desktop</h3>
+            <p>
+              Built with Qt 6 and C++20, TOra uses your system keychain for saved passwords. Choose light or
+              dark editor colors, adjust icon sizes or switch back to the classic layout.
+            </p>
+          </article>
+        </div>
+      </section>
 
-<h2 id="download">Download</h2>
-<p id="release-name">The newest release is on <a href="https://github.com/tora-tool/tora/releases">GitHub's releases page</a>.</p>
-<table id="release-files" hidden></table>
-<p class="note">TOra 4 is in pre-release: use it against test and development databases. Oracle connections need Oracle Instant Client 19c or later, which you download from Oracle. <a href="https://github.com/tora-tool/tora#getting-it">How to install</a> &middot; <a href="https://github.com/tora-tool/tora/releases">All releases</a></p>
+      <section id="download">
+        <div class="wrap">
+          <div class="eyebrow">Downloads</div>
+          <h2>Get <em>TOra.</em></h2>
+          <p class="intro" id="release-name">
+            Find the latest TOra 4 build on
+            <a href="https://github.com/tora-tool/tora/releases">GitHub Releases</a>.
+          </p>
+          <p class="notice" id="pre">TOra 4 is in prerelease. Use it with test and development databases.</p>
+          <div class="grid packages" hidden>
+            <section data-platform="linux">
+              <h3>
+                <svg aria-hidden="true"><use href="#linux" /></svg>Linux <small>x86-64</small>
+              </h3>
+            </section>
+            <section data-platform="windows">
+              <h3>
+                <svg aria-hidden="true"><use href="#windows" /></svg>Windows <small>x64</small>
+              </h3>
+            </section>
+            <section data-platform="mac">
+              <h3>
+                <svg aria-hidden="true"><use href="#mac" /></svg>macOS <small>Apple silicon</small>
+              </h3>
+            </section>
+          </div>
+          <p class="requirement">
+            Connecting to Oracle? Install Oracle Instant Client or the full Oracle client, version 19c or
+            later.
+          </p>
+          <div class="links">
+            <a href="https://github.com/tora-tool/tora#getting-it"
+              >Installation guide <svg aria-hidden="true"><use href="#out" /></svg
+            ></a>
+            <a id="checksums" hidden
+              >SHA256 checksums <svg aria-hidden="true"><use href="#down" /></svg
+            ></a>
+            <a href="https://github.com/tora-tool/tora/releases"
+              >All releases <svg aria-hidden="true"><use href="#out" /></svg
+            ></a>
+          </div>
+        </div>
+      </section>
 
-<h2>Get involved</h2>
-<p>Bug reports and contributions are welcome: see <a href="https://github.com/tora-tool/tora/blob/tora4/CONTRIBUTING.md">CONTRIBUTING.md</a>. Security problems are reported privately, as described in <a href="https://github.com/tora-tool/tora/blob/tora4/SECURITY.md">SECURITY.md</a>.</p>
-<p class="note">TOra is free software under the GNU General Public License. Maintained by Mark Williams and Ivan Březina.</p>
+      <section id="community">
+        <div class="wrap">
+          <div class="eyebrow">Community</div>
+          <h2>Help shape <em>TOra 4.</em></h2>
+          <p class="intro">
+            Try a familiar query, test your daily workflow or tell us what got in the way. TOra is free
+            software, built in the open.
+          </p>
+          <div class="actions">
+            <a class="button primary" href="https://github.com/tora-tool/tora/issues/172"
+              >Help test TOra <svg aria-hidden="true"><use href="#out" /></svg
+            ></a>
+            <a class="button glass" href="https://github.com/tora-tool/tora/issues/new/choose"
+              >Report a bug <svg aria-hidden="true"><use href="#out" /></svg
+            ></a>
+          </div>
+        </div>
+      </section>
+    </main>
 
-<script>
-// The newest release, pre-releases included, read from GitHub when the page
-// opens: the page never names a version itself. Without the script, or if
-// GitHub does not answer, the link above to the releases page stays.
-(function () {
-  var kinds = [
-    [/windows-x64-user\.msi$/, "Windows installer, for your account only (no administrator rights needed)"],
-    [/windows-x64\.msi$/, "Windows installer, for all users"],
-    [/windows-x64\.zip$/, "Windows, zip file (nothing to install)"],
-    [/macos-arm64\.zip$/, "macOS (Apple silicon)"],
-    [/_ubuntu24\.04_amd64\.deb$/, "Ubuntu 24.04 (.deb)"],
-    [/_ubuntu26\.04_amd64\.deb$/, "Ubuntu 26.04 (.deb)"],
-    [/_debian13_amd64\.deb$/, "Debian 13 (.deb)"],
-    [/_debian-sid_amd64\.deb$/, "Debian unstable, best effort (.deb)"],
-    [/\.fc44\.x86_64\.rpm$/, "Fedora 44 (.rpm)"],
-    [/\.fc45\.x86_64\.rpm$/, "Fedora 45 (.rpm)"],
-    [/^SHA256SUMS$/, "Checksums of the files"]
-  ];
-  fetch("https://api.github.com/repos/tora-tool/tora/releases?per_page=10")
-    .then(function (r) { return r.ok ? r.json() : Promise.reject(); })
-    .then(function (releases) {
-      var newest = releases.filter(function (r) { return !r.draft; })[0];
-      if (!newest) return;
-      var name = document.getElementById("release-name");
-      name.textContent = "";
-      var link = document.createElement("a");
-      link.href = newest.html_url;
-      link.textContent = newest.name || newest.tag_name;
-      name.append("Newest release: ", link,
-                  newest.prerelease ? " (pre-release)" : "",
-                  ", published " + new Date(newest.published_at).toLocaleDateString() + ".");
-      var table = document.getElementById("release-files");
-      kinds.forEach(function (kind) {
-        newest.assets.forEach(function (asset) {
-          if (!kind[0].test(asset.name)) return;
-          var row = table.insertRow();
-          row.insertCell().textContent = kind[1];
-          var file = document.createElement("a");
-          file.href = asset.browser_download_url;
-          file.textContent = asset.name;
-          row.insertCell().append(file);
-        });
-      });
-      table.hidden = table.rows.length === 0;
-    })
-    .catch(function () { /* the link to the releases page stays */ });
-})();
-</script>
-</body>
+    <footer class="wrap">
+      <div>
+        <a class="brand" href="#top"><img src="images/tora.svg" width="34" height="34" alt="" />TOra</a>
+        <p>Maintained by Mark Williams and Ivan Březina.</p>
+      </div>
+      <div class="links">
+        <a href="https://github.com/tora-tool/tora/blob/tora4/CONTRIBUTING.md">Contribute</a>
+        <a href="https://github.com/tora-tool/tora/blob/tora4/SECURITY.md"
+          >Report a security issue privately</a
+        >
+        <a href="https://github.com/tora-tool/tora/blob/tora4/COPYING">GNU GPL</a>
+      </div>
+    </footer>
+    <dialog aria-label="Workspace preview">
+      <form method="dialog">
+        <a href="images/flow-dark.png" target="_blank" rel="noopener"
+          >Full resolution <svg aria-hidden="true"><use href="#out" /></svg></a
+        ><button aria-label="Close preview" autofocus>
+          <svg aria-hidden="true"><use href="#close" /></svg>
+        </button>
+      </form>
+      <img alt="" />
+    </dialog>
+  </body>
 </html>
