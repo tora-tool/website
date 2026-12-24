@@ -926,3 +926,114 @@ footer p {
     transition: none !important;
   }
 }
+
+/* Feature tour entry points */
+.explore {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--mint);
+  font-size: 16px;
+  font-weight: 630;
+  width: fit-content;
+  line-height: 1.45;
+}
+.explore span {
+  font-size: 1.2em;
+  transition: transform 0.2s;
+}
+.explore:hover span {
+  transform: translateX(4px);
+}
+.explore:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.features .intro .explore {
+  display: flex;
+  margin: 10px auto 0;
+}
+.features article {
+  display: flex;
+  flex-direction: column;
+}
+.features article p,
+.pg-feature p {
+  margin-bottom: 17px;
+}
+.features article .explore {
+  margin-top: auto;
+}
+.pg-feature {
+  margin-top: 60px;
+  display: grid;
+  grid-template-columns: 1.35fr 1fr;
+  align-items: center;
+  gap: 48px;
+  text-align: left;
+  padding: clamp(24px, 4vw, 52px);
+  border-radius: 20px;
+  background:
+    linear-gradient(115deg, #0b2235 36%, #093043a6),
+    url(images/alpine.webp) center/cover;
+  border: 1px solid #24445a;
+}
+.pg-feature h3 {
+  font-size: clamp(26px, 2.3vw, 34px);
+  line-height: 1.15;
+  margin: 14px 0;
+}
+.pg-feature .eyebrow {
+  justify-content: start;
+}
+.pg-feature .eyebrow:before {
+  display: none;
+}
+.pg-feature p {
+  color: #c9dbe9;
+}
+.pg-rows {
+  padding: 24px clamp(15px, 2vw, 30px);
+  background: #071a2cf5;
+  box-shadow: 0 8px 38px #00131e69;
+  border: 1px solid #365869;
+  border-radius: 12px;
+  color: #c2d7e4;
+}
+.pg-rows div {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  justify-content: space-between;
+  font-size: 14px;
+}
+.pg-rows div + div {
+  border-top: 1px solid #2b4356;
+  margin-top: 15px;
+  padding-top: 15px;
+}
+.pg-rows strong {
+  font: 500 clamp(16px, 2.15vw, 32px) var(--mono);
+  color: var(--mint);
+  letter-spacing: -0.045em;
+}
+.pg-rows div + div strong {
+  color: #fff;
+}
+@media (max-width: 850px) {
+  .pg-feature {
+    grid-template-columns: 1fr;
+    gap: 12px;
+    max-width: 560px;
+    margin: 42px auto 0;
+  }
+}
+@media (max-width: 480px) {
+  .pg-rows div {
+    font-size: 13px;
+    gap: 4px;
+  }
+  .pg-feature {
+    padding: 20px;
+  }
+}

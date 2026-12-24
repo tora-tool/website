@@ -19,8 +19,9 @@
     <link rel="preload" href="images/alpine.webp" as="image" />
     <link rel="preload" href="fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="fonts/instrument-serif-italic.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="home.css" />
-    <script src="home.js" defer></script>
+    <link rel="stylesheet" href="home.css?v=2" />
+    <script src="gallery.js" defer></script>
+    <script src="home.js?v=2" defer></script>
   </head>
   <body id="top">
     <a class="skip" href="#main">Skip to content</a>
@@ -79,7 +80,7 @@
       <a href="#top" class="brand"><img src="images/tora.svg" width="42" height="42" alt="" />TOra</a>
       <nav aria-label="Main">
         <a href="#workspace">Workspace</a>
-        <a href="#features">Features</a>
+        <a href="#features">Feature tour</a>
         <a href="#download">Downloads</a>
         <a href="#community">Community</a>
       </nav>
@@ -142,7 +143,7 @@
             <a
               href="images/classic.png"
               data-alt="Classic TOra with its traditional toolbars and SQL worksheet"
-              data-caption="Prefer the original layout? Choose Classic in Preferences under Global Settings → Theme."
+              data-caption="For the classic interface, open Preferences → Global Settings → Theme and style and choose System or Modern."
               ><svg aria-hidden="true"><use href="#window" /></svg>Classic</a
             >
           </div>
@@ -151,11 +152,13 @@
       </figure>
 
       <section class="wrap features" id="features">
-        <div class="eyebrow">Inside TOra 4</div>
+        <div class="eyebrow">Feature tour</div>
         <h2>From first query to <em>final commit.</em></h2>
         <p class="intro">
-          The new Flow workspace puts your connections and objects on the left, your tools in tabs and an
-          optional assistant on the right.
+          Try the new Flow workspace or keep the familiar legacy interface. Existing profiles keep their look.
+          <a class="explore" href="features/workspace.html"
+            >Compare the layouts <span aria-hidden="true">→</span></a
+          >
         </p>
         <div class="grid">
           <article>
@@ -173,6 +176,9 @@
               Complete column names, parameters and joins from a local schema index, without querying the
               server as you type. Format SQL and PL/SQL in a classic or modern style.
             </p>
+            <a class="explore" href="features/sql-editor.html"
+              >Explore the editor <span aria-hidden="true">→</span></a
+            >
           </article>
           <article>
             <div class="sketch debug" aria-hidden="true">
@@ -188,6 +194,9 @@
               Test a routine with your own inputs. Set breakpoints, inspect the call stack and watch values
               change. Choose DBMS_DEBUG or JDWP, both tested on Oracle 19c and 26ai.
             </p>
+            <a class="explore" href="features/debugger.html"
+              >Try the debugger <span aria-hidden="true">→</span></a
+            >
           </article>
           <article>
             <div class="sketch import" aria-hidden="true">
@@ -207,37 +216,65 @@
               </div>
               <span class="check">✓ &nbsp; Rows checked</span>
             </div>
-            <h3>Validate imports</h3>
+            <h3>Excel &amp; CSV import</h3>
             <p>
-              Load CSV, Excel or clipboard data. Match columns by name, check every row against the table and
-              save rejected rows for review. Export results to Excel on all three platforms.
+              Match columns, check every row and review AI-assisted corrections on a private work copy. Keep
+              your original file intact.
             </p>
+            <a class="explore" href="features/import.html"
+              >See assisted import <span aria-hidden="true">→</span></a
+            >
           </article>
           <article>
             <svg aria-hidden="true"><use href="#db" /></svg>
-            <h3>Explore your schemas</h3>
+            <h3>Database administration</h3>
             <p>
               Inspect table definitions, edit rows and read execution plans. Check active sessions and server
               settings across Oracle, MySQL, MariaDB and PostgreSQL.
             </p>
+            <a class="explore" href="features/administration.html"
+              >Explore DBA tools <span aria-hidden="true">→</span></a
+            >
           </article>
           <article>
             <svg aria-hidden="true"><use href="#ai" /></svg>
             <h3>Bring your own AI agent</h3>
             <p>
-              Use your existing login to look up objects, run queries or fix compile errors. Approve
-              spreadsheet corrections before import without changing the original file. The assistant is
-              optional and commits stay in your hands.
+              Use your existing login to look up objects, run queries or fix compile errors. Decide when TOra
+              should ask for approval and review each action in its activity log.
             </p>
+            <a class="explore" href="features/assistant.html"
+              >Meet the assistant <span aria-hidden="true">→</span></a
+            >
           </article>
           <article>
             <svg aria-hidden="true"><use href="#lock" /></svg>
-            <h3>Work on your desktop</h3>
+            <h3>Security &amp; privacy</h3>
             <p>
-              Built with Qt 6 and C++20, TOra uses your system keychain for saved passwords. Choose light or
-              dark editor colors, adjust icon sizes or switch back to the classic layout.
+              Save passwords in the system keychain. See what the local index stores, which files are
+              temporary and what an AI agent can see.
             </p>
+            <a class="explore" href="features/privacy.html"
+              >Review privacy controls <span aria-hidden="true">→</span></a
+            >
           </article>
+        </div>
+        <div class="pg-feature">
+          <div>
+            <div class="eyebrow">PostgreSQL</div>
+            <h3>Read the first page while TOra fetches the rest.</h3>
+            <p>
+              TOra keeps reading in the background, even if you never scroll. Once the last row arrives, TOra
+              can close the read-only transaction it opened and leave the results available to you.
+            </p>
+            <a class="explore" href="features/postgresql.html"
+              >How large results work <span aria-hidden="true">→</span></a
+            >
+          </div>
+          <div class="pg-rows" aria-label="Example of a completed result">
+            <div><strong>1,250,000</strong> rows received</div>
+            <div><strong>50</strong> rows shown</div>
+          </div>
         </div>
       </section>
 

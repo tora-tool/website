@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Excel &amp; CSV import — TOra 4 feature tour</title>
+    <meta
+      name="description"
+      content="Open a table in the Schema Browser, choose Import Data and bring in a workbook, CSV file or spreadsheet selection. Review every correction in the same window."
+    />
+    <meta name="theme-color" content="#061729" />
+    <meta property="og:title" content="Excel &amp; CSV import — TOra 4" />
+    <meta
+      property="og:description"
+      content="Open a table in the Schema Browser, choose Import Data and bring in a workbook, CSV file or spreadsheet selection. Review every correction in the same window."
+    />
+    <meta property="og:image" content="https://tora-project.org/images/import-check.png" />
+    <link rel="canonical" href="https://tora-project.org/features/import.html" />
+    <link rel="icon" href="../images/tora.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="../home.css?v=2" />
+    <link rel="stylesheet" href="tour.css" />
+    <script src="tour.js" defer></script>
+    <script src="../gallery.js" defer></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" class="symbols">
+      <symbol id="out" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13" /></symbol>
+      <symbol id="github" viewBox="0 0 24 24">
+        <path
+          fill="currentColor"
+          stroke="none"
+          d="M12 .7a11.6 11.6 0 0 0-3.67 22.6c.58.1.79-.25.79-.56v-2.16c-3.23.7-3.91-1.37-3.91-1.37-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.71.08-.71 1.16.08 1.78 1.2 1.78 1.2 1.04 1.78 2.72 1.27 3.39.97.1-.75.4-1.26.73-1.55-2.58-.29-5.29-1.29-5.29-5.73 0-1.27.45-2.3 1.2-3.11-.12-.3-.52-1.48.11-3.08 0 0 .97-.31 3.19 1.19A11.3 11.3 0 0 1 12 6.3c.99 0 1.98.13 2.9.39 2.22-1.5 3.19-1.19 3.19-1.19.63 1.6.23 2.78.11 3.08.74.81 1.19 1.84 1.19 3.11 0 4.46-2.72 5.43-5.31 5.72.42.36.79 1.07.79 2.15v3.18c0 .31.21.67.8.56A11.6 11.6 0 0 0 12 .7Z"
+        />
+      </symbol>
+      <symbol id="moon" viewBox="0 0 24 24"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10Z" /></symbol>
+      <symbol id="sun" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="4" />
+        <path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5" />
+      </symbol>
+      <symbol id="window" viewBox="0 0 24 24">
+        <rect x="3" y="4" width="18" height="16" rx="2" />
+        <path d="M3 9h18M9 9v11" />
+      </symbol>
+      <symbol id="expand" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5" /></symbol>
+      <symbol id="close" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5" /></symbol>
+    </svg>
+    <header class="wrap">
+      <a href="../index.html" class="brand"
+        ><img src="../images/tora.svg" width="42" height="42" alt="" />TOra</a
+      >
+      <nav aria-label="Main">
+        <a href="../index.html#workspace">Workspace</a>
+        <a href="../index.html#features">Feature tour</a>
+        <a href="../index.html#download">Downloads</a>
+        <a href="../index.html#community">Community</a>
+      </nav>
+      <a class="github" href="https://github.com/tora-tool/tora"
+        ><svg aria-hidden="true"><use href="#github" /></svg> GitHub
+        <svg class="small" aria-hidden="true"><use href="#out" /></svg
+      ></a>
+    </header>
+
+    <main id="main">
+      <section class="mast">
+        <div class="wrap spread">
+          <div class="lead">
+            <a class="crumb" href="../index.html#features">← Feature tour</a
+            ><span class="number">05 / 08</span>
+            <h1>Excel &amp; CSV <em>import.</em></h1>
+            <p>
+              Open a table in the Schema Browser, choose <b>Import Data</b> and bring in a workbook, CSV file
+              or spreadsheet selection. Review every correction in the same window.
+            </p>
+            <a class="explore" href="#walkthrough">How it works <span aria-hidden="true">↓</span></a>
+          </div>
+          <div class="demo">
+            <div class="ribbon"><span>Pending changes</span><small>Example</small></div>
+            <div class="work">
+              <div class="filename">orders.xlsx <span>· Sheet 1</span></div>
+              <p>Trim trailing spaces from two customer names</p>
+              <table>
+                <thead>
+                  <tr>
+                    <th>Row</th>
+                    <th>Original</th>
+                    <th>Work copy</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>12</td>
+                    <td>Ana<mark>··</mark></td>
+                    <td data-fix="Ana">Ana<mark>··</mark></td>
+                  </tr>
+                  <tr>
+                    <td>18</td>
+                    <td>Hugo<mark>·</mark></td>
+                    <td data-fix="Hugo">Hugo<mark>·</mark></td>
+                  </tr>
+                  <tr>
+                    <td>19</td>
+                    <td>Jon</td>
+                    <td>Jon</td>
+                  </tr>
+                </tbody>
+              </table>
+              <div class="controls">
+                <button id="approve" hidden>Approve trim</button><span role="status">Dots show spaces</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <div class="wrap story" id="walkthrough">
+        <div class="steps">
+          <section id="mapping">
+            <h2><span aria-hidden="true">01</span>Choose the sheet and map the columns</h2>
+            <p>
+              Open <b>Database → Import → Import Table Data</b> or start from a table in the browser. Select
+              the sheet, heading row and range in an <b>.xlsx</b> workbook, or paste from the clipboard. TOra
+              matches headings to table columns, even when they’re out of order. Set date formats, number
+              separators and defaults in the mapping grid. Excel formulas use the last saved value.
+            </p>
+          </section>
+          <section id="validation">
+            <h2><span aria-hidden="true">02</span>Find the rows that need attention</h2>
+            <p>
+              TOra checks the whole file against the table definition. It flags invalid dates, missing
+              required values, text that’s too long and duplicate keys within the file. Select a failure to
+              jump to the row. The database still checks existing keys, foreign keys and constraints during
+              the load.
+            </p>
+          </section>
+          <section id="assisted">
+            <h2><span aria-hidden="true">03</span>Review optional AI suggestions</h2>
+            <p>
+              Ask your <a href="assistant.html">assistant</a> to look for mixed date formats, numbers stored
+              as text or stray spaces. <b>Pending Changes</b> shows affected rows and before-and-after
+              examples. Tick mechanical fixes together and review judgment calls individually. Only approval
+              in TOra changes the work copy. Use <b>Take Back</b> to undo an approval.
+            </p>
+          </section>
+          <section id="load">
+            <h2><span aria-hidden="true">04</span>Choose what reaches the database</h2>
+            <p>
+              Insert, update, merge or delete rows. Load all or nothing, or keep valid rows and write the
+              failures to a reject file. Choose <b>Don’t commit</b> to inspect the results before Commit or
+              Rollback. An assistant-initiated load always waits for your commit and is unavailable on PROD
+              connections.
+            </p>
+          </section>
+          <section id="save">
+            <h2><span aria-hidden="true">05</span>Keep a record of the import</h2>
+            <p>
+              After a committed insert, update or merge, <b>Save Cleaned Copy</b> writes the rows that
+              actually loaded. You can also save approved cleanup steps as a recipe. It can include real
+              values from the file, so share it with care.
+            </p>
+          </section>
+        </div>
+        <aside>
+          <figure>
+            <a
+              class="frame"
+              href="../images/import-check.png"
+              aria-label="Enlarge screenshot of TOra identifying invalid values in a sample CSV file"
+              ><img
+                src="../images/import-check.png"
+                width="1467"
+                height="790"
+                alt="TOra identifying invalid values in a sample CSV file"
+                loading="lazy" /><span class="expand"
+                ><svg aria-hidden="true"><use href="#expand" /></svg></span
+            ></a>
+            <figcaption>
+              Two failing rows in the import window. A name exceeds the column length, and an amount contains
+              text.
+            </figcaption>
+          </figure>
+          <section class="notes">
+            <h2>What happens to my file?</h2>
+            <p>
+              Assisted import uses a private temporary work copy in TOra’s data folder. The original stays
+              untouched. You can join sheets or files on a common key in a local scratch database. TOra
+              removes the work copy when the import window closes.
+            </p>
+            <p>
+              Saved recipes, reject files and cleaned copies are separate files that you keep. An AI agent may
+              send examples to its service. <a href="privacy.html#agent">See what’s shared.</a>
+            </p>
+          </section>
+
+          <a class="explore" href="https://github.com/tora-tool/tora/blob/tora4/docs/help/importdata.md"
+            >Read the user guide <span aria-hidden="true">↗</span></a
+          >
+        </aside>
+      </div>
+      <div class="continue">
+        <div class="wrap">
+          <div class="route">
+            <a class="explore" href="../index.html#features">← All features</a>
+            <a class="button primary" href="administration.html"
+              >Next · DBA tools <span aria-hidden="true">→</span></a
+            >
+          </div>
+          <nav aria-label="Tour pages">
+            <a href="workspace.html">Flow &amp; Classic</a><a href="sql-editor.html">SQL editor</a
+            ><a href="postgresql.html">PostgreSQL results</a><a href="debugger.html">PL/SQL debugger</a
+            ><a href="import.html" aria-current="page">Excel &amp; CSV import</a
+            ><a href="administration.html">DBA tools</a><a href="assistant.html">AI assistant</a
+            ><a href="privacy.html">Security &amp; privacy</a>
+          </nav>
+        </div>
+      </div>
+    </main>
+    <footer class="wrap">
+      <div>
+        <a class="brand" href="../index.html"
+          ><img src="../images/tora.svg" width="34" height="34" alt="" />TOra</a
+        >
+        <p>Maintained by Mark Williams and Ivan Březina.</p>
+      </div>
+      <div class="links">
+        <a href="https://github.com/tora-tool/tora/blob/tora4/CONTRIBUTING.md">Contribute</a>
+        <a href="https://github.com/tora-tool/tora/blob/tora4/SECURITY.md"
+          >Report a security issue privately</a
+        >
+        <a href="https://github.com/tora-tool/tora/blob/tora4/COPYING">GNU GPL</a>
+      </div>
+    </footer>
+    <dialog aria-label="Screenshot preview">
+      <form method="dialog">
+        <a href="../images/flow-dark.png" target="_blank" rel="noopener"
+          >Full resolution <svg aria-hidden="true"><use href="#out" /></svg></a
+        ><button aria-label="Close preview" autofocus>
+          <svg aria-hidden="true"><use href="#close" /></svg>
+        </button>
+      </form>
+      <img alt="" />
+    </dialog>
+  </body>
+</html>

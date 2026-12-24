@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>PostgreSQL results — TOra 4 feature tour</title>
+    <meta
+      name="description"
+      content="You can stay on the first 50 rows. TOra keeps reading the entire result set in the background so a read-only query can finish without waiting for you to scroll."
+    />
+    <meta name="theme-color" content="#061729" />
+    <meta property="og:title" content="PostgreSQL results — TOra 4" />
+    <meta
+      property="og:description"
+      content="You can stay on the first 50 rows. TOra keeps reading the entire result set in the background so a read-only query can finish without waiting for you to scroll."
+    />
+    <meta property="og:image" content="https://tora-project.org/images/flow-dark.png" />
+    <link rel="canonical" href="https://tora-project.org/features/postgresql.html" />
+    <link rel="icon" href="../images/tora.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="../home.css?v=2" />
+    <link rel="stylesheet" href="tour.css" />
+    <script src="tour.js" defer></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" class="symbols">
+      <symbol id="out" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13" /></symbol>
+      <symbol id="github" viewBox="0 0 24 24">
+        <path
+          fill="currentColor"
+          stroke="none"
+          d="M12 .7a11.6 11.6 0 0 0-3.67 22.6c.58.1.79-.25.79-.56v-2.16c-3.23.7-3.91-1.37-3.91-1.37-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.71.08-.71 1.16.08 1.78 1.2 1.78 1.2 1.04 1.78 2.72 1.27 3.39.97.1-.75.4-1.26.73-1.55-2.58-.29-5.29-1.29-5.29-5.73 0-1.27.45-2.3 1.2-3.11-.12-.3-.52-1.48.11-3.08 0 0 .97-.31 3.19 1.19A11.3 11.3 0 0 1 12 6.3c.99 0 1.98.13 2.9.39 2.22-1.5 3.19-1.19 3.19-1.19.63 1.6.23 2.78.11 3.08.74.81 1.19 1.84 1.19 3.11 0 4.46-2.72 5.43-5.31 5.72.42.36.79 1.07.79 2.15v3.18c0 .31.21.67.8.56A11.6 11.6 0 0 0 12 .7Z"
+        />
+      </symbol>
+      <symbol id="moon" viewBox="0 0 24 24"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10Z" /></symbol>
+      <symbol id="sun" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="4" />
+        <path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5" />
+      </symbol>
+      <symbol id="window" viewBox="0 0 24 24">
+        <rect x="3" y="4" width="18" height="16" rx="2" />
+        <path d="M3 9h18M9 9v11" />
+      </symbol>
+      <symbol id="expand" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5" /></symbol>
+      <symbol id="close" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5" /></symbol>
+    </svg>
+    <header class="wrap">
+      <a href="../index.html" class="brand"
+        ><img src="../images/tora.svg" width="42" height="42" alt="" />TOra</a
+      >
+      <nav aria-label="Main">
+        <a href="../index.html#workspace">Workspace</a>
+        <a href="../index.html#features">Feature tour</a>
+        <a href="../index.html#download">Downloads</a>
+        <a href="../index.html#community">Community</a>
+      </nav>
+      <a class="github" href="https://github.com/tora-tool/tora"
+        ><svg aria-hidden="true"><use href="#github" /></svg> GitHub
+        <svg class="small" aria-hidden="true"><use href="#out" /></svg
+      ></a>
+    </header>
+
+    <main id="main">
+      <section class="mast">
+        <div class="wrap spread">
+          <div class="lead">
+            <a class="crumb" href="../index.html#features">← Feature tour</a
+            ><span class="number">03 / 08</span>
+            <h1>PostgreSQL <em>results.</em></h1>
+            <p>
+              You can stay on the first 50 rows. TOra keeps reading the entire result set in the background so
+              a read-only query can finish without waiting for you to scroll.
+            </p>
+            <a class="explore" href="#walkthrough">How it works <span aria-hidden="true">↓</span></a>
+          </div>
+          <div class="demo">
+            <div class="ribbon"><span>Background fetch</span><small>Example</small></div>
+            <div class="options" role="group" aria-label="Background fetch" hidden>
+              <button type="button" aria-pressed="true">First page</button
+              ><button type="button" aria-pressed="false">Reading</button
+              ><button type="button" aria-pressed="false">Complete</button>
+            </div>
+            <div class="panels" aria-live="polite">
+              <div class="panel">
+                <strong>First page</strong>
+                <div class="metric">50 <small>rows shown</small></div>
+                <meter aria-label="Rows received" min="0" max="1250000" value="41800"></meter>
+                <p>41,800 rows received. The grid is ready while the next rows arrive.</p>
+              </div>
+              <div class="panel">
+                <strong>Reading</strong>
+                <div class="metric">50 <small>rows shown</small></div>
+                <meter aria-label="Rows received" min="0" max="1250000" value="783400"></meter>
+                <p>783,400 rows received. The larger result now uses a private temporary file.</p>
+              </div>
+              <div class="panel">
+                <strong>Complete</strong>
+                <div class="metric">50 <small>rows shown</small></div>
+                <meter aria-label="Rows received" min="0" max="1250000" value="1250000"></meter>
+                <p>
+                  All 1,250,000 rows received. TOra’s read-only transaction has ended. Scroll or export at
+                  your own pace.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <div class="wrap story" id="walkthrough">
+        <div class="steps">
+          <section id="fetch">
+            <h2><span aria-hidden="true">01</span>See rows while the query runs</h2>
+            <p>
+              TOra uses PostgreSQL’s <b>libpq single-row mode</b> to read the result in the background. The
+              SQL Editor shows how many rows you’re viewing and how many it has received. The local result
+              stays available for browsing and export after the server finishes.
+            </p>
+          </section>
+          <section id="transactions">
+            <h2><span aria-hidden="true">02</span>Let the server finish its work</h2>
+            <p>
+              If a client waits for you to scroll before fetching the rest, a large query can keep a
+              transaction open and delay changes to the table. Once the last row arrives, TOra ends the
+              transaction it opened for a read-only statement. Transactions you started and changes awaiting
+              your decision stay under your control.
+            </p>
+          </section>
+          <section id="storage">
+            <h2><span aria-hidden="true">03</span>Keep large results on disk</h2>
+            <p>
+              Small results stay in memory. Beyond the configured threshold, TOra moves the result into
+              private temporary storage accessible to your account. Closing the result removes the file. TOra
+              also cleans up abandoned result files on the next start.
+            </p>
+          </section>
+          <section id="limits">
+            <h2><span aria-hidden="true">04</span>Know when a result is incomplete</h2>
+            <p>
+              At a storage limit, TOra stops a read-only query and keeps the rows already received. It marks
+              the result incomplete. If the statement may have changed data, such as an
+              <code>UPDATE</code> with <code>RETURNING</code>, TOra pauses and asks what to do. Its
+              transaction stays open during that decision.
+            </p>
+          </section>
+          <section id="export">
+            <h2><span aria-hidden="true">05</span>Export without filling the grid</h2>
+            <p>
+              Choose <b>All rows</b> in Export or Copy As. TOra reads the stored result directly, so you can
+              export every available row while the grid still shows the first page. A file export replaces an
+              existing file only after it finishes successfully. Use <b>Close Result</b> to release the space
+              afterward.
+            </p>
+          </section>
+        </div>
+        <aside>
+          <section class="notes">
+            <h2>Default storage limits</h2>
+            <dl>
+              <dt>Memory per result</dt>
+              <dd>16 MiB</dd>
+              <dt>Disk per result</dt>
+              <dd>1 GiB</dd>
+              <dt>Disk for all results</dt>
+              <dd>4 GiB</dd>
+              <dt>Disk space left free</dt>
+              <dd>2 GiB</dd>
+            </dl>
+            <p>
+              Look for <b>Result rows (PostgreSQL)</b> in your database preferences. The grid also uses memory
+              for the rows it displays.
+            </p>
+          </section>
+          <details open>
+            <summary>What if rows were changed?</summary>
+            <p>
+              At the per-result limit, <b>Read Remaining Rows</b> can continue up to the overall limit.
+              <b>Keep Changes, Skip Remaining Rows</b> finishes the statement and discards further output.
+              <b>Cancel and Undo</b> requests a rollback of that statement and reports whether it succeeded.
+            </p>
+          </details>
+          <a class="explore" href="https://github.com/tora-tool/tora/blob/tora4/docs/help/worksheet.md"
+            >Read the user guide <span aria-hidden="true">↗</span></a
+          >
+        </aside>
+      </div>
+      <div class="continue">
+        <div class="wrap">
+          <div class="route">
+            <a class="explore" href="../index.html#features">← All features</a>
+            <a class="button primary" href="debugger.html"
+              >Next · PL/SQL debugger <span aria-hidden="true">→</span></a
+            >
+          </div>
+          <nav aria-label="Tour pages">
+            <a href="workspace.html">Flow &amp; Classic</a><a href="sql-editor.html">SQL editor</a
+            ><a href="postgresql.html" aria-current="page">PostgreSQL results</a
+            ><a href="debugger.html">PL/SQL debugger</a><a href="import.html">Excel &amp; CSV import</a
+            ><a href="administration.html">DBA tools</a><a href="assistant.html">AI assistant</a
+            ><a href="privacy.html">Security &amp; privacy</a>
+          </nav>
+        </div>
+      </div>
+    </main>
+    <footer class="wrap">
+      <div>
+        <a class="brand" href="../index.html"
+          ><img src="../images/tora.svg" width="34" height="34" alt="" />TOra</a
+        >
+        <p>Maintained by Mark Williams and Ivan Březina.</p>
+      </div>
+      <div class="links">
+        <a href="https://github.com/tora-tool/tora/blob/tora4/CONTRIBUTING.md">Contribute</a>
+        <a href="https://github.com/tora-tool/tora/blob/tora4/SECURITY.md"
+          >Report a security issue privately</a
+        >
+        <a href="https://github.com/tora-tool/tora/blob/tora4/COPYING">GNU GPL</a>
+      </div>
+    </footer>
+  </body>
+</html>
