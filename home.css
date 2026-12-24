@@ -648,6 +648,43 @@ small {
 .links a {
   gap: 5px;
 }
+#history {
+  display: grid;
+  grid-template-columns: 0.85fr 1.15fr;
+  gap: 6%;
+  padding-block: clamp(60px, 6vw, 96px);
+  border-bottom: 1px solid var(--line);
+}
+#history .eyebrow {
+  justify-content: start;
+}
+#history .eyebrow::before {
+  display: none;
+}
+#history h2 {
+  font-size: clamp(36px, 3.8vw, 56px);
+  margin-bottom: 0;
+}
+#history em {
+  display: block;
+  margin-top: 0.08em;
+}
+#history p {
+  color: #bfd1e0;
+  font-size: clamp(16px, 1.3vw, 18px);
+  line-height: 1.65;
+  margin-bottom: 1em;
+}
+#history .explore {
+  max-width: 100%;
+}
+@media (max-width: 850px) {
+  #history {
+    grid-template-columns: 1fr;
+    gap: 26px;
+    max-width: 600px;
+  }
+}
 #community {
   background:
     linear-gradient(var(--ink), #06203440 40%, #03142033 82%, var(--ink)),
