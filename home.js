@@ -6,7 +6,7 @@ const packages = [
   ["linux", /_ubuntu24\.04_amd64\.deb$/, "Ubuntu 24.04", ".deb"],
   ["linux", /_ubuntu26\.04_amd64\.deb$/, "Ubuntu 26.04", ".deb"],
   ["linux", /_debian13_amd64\.deb$/, "Debian 13", ".deb"],
-  ["linux", /_debian-sid_amd64\.deb$/, "Debian unstable (best effort)", ".deb"],
+  ["linux", /_debian-sid_amd64\.deb$/, "Debian sid (best effort)", ".deb"],
   ["linux", /\.fc44\.x86_64\.rpm$/, "Fedora 44", ".rpm"],
   ["linux", /\.fc45\.x86_64\.rpm$/, "Fedora 45", ".rpm"],
   ["windows", /windows-x64-user\.msi$/, "Current user (no admin needed)", ".msi"],
