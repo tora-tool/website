@@ -14,7 +14,7 @@
       property="og:description"
       content="Bring the agent you already use into TOra. Ask it to read a schema, investigate an error or suggest a spreadsheet correction while you keep the relevant tool open."
     />
-    <meta property="og:image" content="https://tora-project.org/images/flow-dark.png" />
+    <meta property="og:image" content="https://tora-project.org/images/oracle-flow-dark.png" />
     <link rel="canonical" href="https://tora-project.org/features/assistant.html" />
     <link rel="icon" href="../images/tora.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="../home.css?v=2" />
@@ -126,17 +126,29 @@
               proposed corrections in Pending Changes. Chat alone cannot approve them.
             </p>
           </section>
-          <section id="log">
-            <h2><span aria-hidden="true">03</span>Review what it did</h2>
+          <section id="mcp">
+            <h2><span aria-hidden="true">03</span>Use your own MCP servers</h2>
             <p>
-              Open <b>What the assistant did</b> in the panel menu to see the tools used and their results.
-              Filter to actions that changed something. Chats and activity logs are kept locally. The agent’s
-              service can receive query results and file examples.
+              TOra provides its database tools through a built-in Model Context Protocol (MCP) server. If your
+              agent supports multiple servers, you can configure others in the agent’s own settings. For
+              example, the agent could look up a business term in a data catalog and use TOra to find the
+              corresponding columns in your schema.
+            </p>
+            <p>
+              Each external server has its own permissions. TOra’s connection controls apply to TOra’s tools.
+            </p>
+          </section>
+          <section id="log">
+            <h2><span aria-hidden="true">04</span>Review what it did</h2>
+            <p>
+              Open <b>What the assistant did</b> in the panel menu to see which TOra tools the agent used and
+              what they returned. Filter to actions that changed something. Chats and activity logs are kept
+              locally. The agent’s service can receive query results and file examples.
               <a href="privacy.html#agent">Review the privacy controls.</a>
             </p>
           </section>
           <section id="transactions">
-            <h2><span aria-hidden="true">04</span>Check your transaction first</h2>
+            <h2><span aria-hidden="true">05</span>Check your transaction first</h2>
             <p>
               TOra blocks direct Commit and Rollback requests from the agent. Database rules still apply. For
               example, Oracle, MySQL and MariaDB can implicitly commit earlier work when running DDL.

@@ -14,12 +14,12 @@
       property="og:description"
       content="A native, open source SQL IDE for Oracle, MySQL, MariaDB and PostgreSQL."
     />
-    <meta property="og:image" content="https://tora-project.org/images/flow-dark.png" />
+    <meta property="og:image" content="https://tora-project.org/images/oracle-flow-dark.png" />
     <link rel="icon" href="images/tora.svg" type="image/svg+xml" />
     <link rel="preload" href="images/alpine.webp" as="image" />
     <link rel="preload" href="fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="fonts/instrument-serif-italic.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="home.css?v=2" />
+    <link rel="stylesheet" href="home.css?v=3" />
     <script src="gallery.js" defer></script>
     <script src="home.js?v=2" defer></script>
   </head>
@@ -113,12 +113,12 @@
       </section>
 
       <figure id="workspace" class="gallery">
-        <a class="frame" href="images/flow-dark.png" aria-label="Enlarge workspace screenshot">
+        <a class="frame" href="images/oracle-flow-dark.png" aria-label="Enlarge workspace screenshot">
           <img
             width="1600"
-            height="900"
-            src="images/flow-dark.png"
-            alt="Flow Dark with the SQL editor, a join diagram and query results by department"
+            height="1060"
+            src="images/oracle-flow-dark.png"
+            alt="TOra Flow Dark connected to Oracle Database Free, showing the HR query, its joins and payroll by department"
             fetchpriority="high"
           />
           <span class="expand"
@@ -128,10 +128,10 @@
         <figcaption>
           <div class="switcher" aria-label="Workspace screenshots" role="group">
             <a
-              href="images/flow-dark.png"
+              href="images/oracle-flow-dark.png"
               aria-current="true"
-              data-alt="Flow Dark with the SQL editor, a join diagram and query results by department"
-              data-caption="See your query, its joins and the results together."
+              data-alt="TOra Flow Dark connected to Oracle Database Free, showing the HR query, its joins and payroll by department"
+              data-caption="Oracle Database Free · Headcount and payroll by department, using sample HR data."
               ><svg aria-hidden="true"><use href="#moon" /></svg>Flow Dark</a
             >
             <a
@@ -147,7 +147,9 @@
               ><svg aria-hidden="true"><use href="#window" /></svg>Classic</a
             >
           </div>
-          <p aria-live="polite">See your query, its joins and the results together.</p>
+          <p aria-live="polite">
+            Oracle Database Free · Headcount and payroll by department, using sample HR data.
+          </p>
         </figcaption>
       </figure>
 
@@ -173,8 +175,8 @@
             </div>
             <h3>Write SQL with context</h3>
             <p>
-              Complete column names, parameters and joins from a local schema index, without querying the
-              server as you type. Format SQL and PL/SQL in a classic or modern style.
+              Complete columns and joins from a local schema index. Format SQL and PL/SQL, and browse
+              <a href="features/postgresql.html">large PostgreSQL results</a> while rows arrive.
             </p>
             <a class="explore" href="features/sql-editor.html"
               >Explore the editor <span aria-hidden="true">→</span></a
@@ -240,8 +242,8 @@
             <svg aria-hidden="true"><use href="#ai" /></svg>
             <h3>Bring your own AI agent</h3>
             <p>
-              Use your existing login to look up objects, run queries or fix compile errors. Decide when TOra
-              should ask for approval and review each action in its activity log.
+              Use your own agent to look up objects, run queries or fix compile errors. Compatible agents can
+              also use your existing MCP servers.
             </p>
             <a class="explore" href="features/assistant.html"
               >Meet the assistant <span aria-hidden="true">→</span></a
@@ -258,23 +260,6 @@
               >Review privacy controls <span aria-hidden="true">→</span></a
             >
           </article>
-        </div>
-        <div class="pg-feature">
-          <div>
-            <div class="eyebrow">PostgreSQL</div>
-            <h3>Read the first page while TOra fetches the rest.</h3>
-            <p>
-              TOra keeps reading in the background, even if you never scroll. Once the last row arrives, TOra
-              can close the read-only transaction it opened and leave the results available to you.
-            </p>
-            <a class="explore" href="features/postgresql.html"
-              >How large results work <span aria-hidden="true">→</span></a
-            >
-          </div>
-          <div class="pg-rows" aria-label="Example of a completed result">
-            <div><strong>1,250,000</strong> rows received</div>
-            <div><strong>50</strong> rows shown</div>
-          </div>
         </div>
       </section>
 
@@ -357,7 +342,7 @@
     </footer>
     <dialog aria-label="Workspace preview">
       <form method="dialog">
-        <a href="images/flow-dark.png" target="_blank" rel="noopener"
+        <a href="images/oracle-flow-dark.png" target="_blank" rel="noopener"
           >Full resolution <svg aria-hidden="true"><use href="#out" /></svg></a
         ><button aria-label="Close preview" autofocus>
           <svg aria-hidden="true"><use href="#close" /></svg>
